@@ -2,7 +2,7 @@ import numpy as np
 
 def make_table(rows: int, columns: int) -> list[list[int]]:
     a=np.array(rows*columns)
-    a.reshape(rows,columns)
+    a=a.reshape(rows,columns)
     return a.tolist()
 
 def rectangle(matrix: list[list[float]],
