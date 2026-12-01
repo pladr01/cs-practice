@@ -1,7 +1,7 @@
 import numpy as np
 
 def make_table(rows: int, columns: int) -> list[list[int]]:
-    a=np.array(rows*columns)
+    a=np.array(range(rows*columns))
     a=a.reshape(rows,columns)
     return a.tolist()
 
