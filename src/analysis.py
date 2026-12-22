@@ -44,3 +44,26 @@ def make_answers(cars):
         f'Средний рассчитанный расход: {mean(fuel_consumption(cars)):.2f} л/100 км'
     ])
     return lines
+
+
+def main():
+    from numpy_analysis import numpy_analysis
+    from graphs import line_chart, bar_chart, histogram, scatter_chart
+
+    cars = load_data()
+    lines = make_answers(cars) + numpy_analysis(cars)
+    text = '\n'.join(lines) + '\n'
+    print(text)
+    path = ROOT / 'results'
+    path.mkdir(exist_ok=True)
+    with open(path / 'answers.txt', 'w', encoding='utf-8') as file:
+        file.write(text)
+
+    line_chart(mean_by_group(cars, 'year'))
+    bar_chart(mean_by_group(cars, 'origin'))
+    histogram(cars)
+    scatter_chart(cars)
+
+
+if __name__ == '__main__':
+    main()
