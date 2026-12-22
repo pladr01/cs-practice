@@ -41,3 +41,5 @@ git remote add origin https://github.com/USERNAME/REPOSITORY.git
 git push -u origin main
 ```
 Замените USERNAME и REPOSITORY на свои значения. Проверьте авторство коммитов и дополните README своим именем. 
+
+Локальный макет четырёх чартов: `dashboard/preview.png`. Он сформирован из CSV командой `python src/dashboard_preview.py` и не является скриншотом DataLens.
